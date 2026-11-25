@@ -1,0 +1,324 @@
+# Vue 工程化
+
+> [!tip] 工程化
+> 在企业级的前端项目开发中，把前端开发所需的工具、技术、流程、经验等进行规范化、标准化。
+> 统一规范、提高复用、便于维护
+
+## 环境准备
+
+> [!tip] create-vue
+> create-vue 是 Vue 官方提供的最新的脚手架工具，用于快速生成一个工程化的 Vue 项目。
+
+create-vue 提供了如下功能:
+- 统一的目录结构
+- 本地调试
+- 热部署
+- 单元测试
+- 集成打包上线
+
+依赖环境: NodeJS
+
+设置 npm 全局默认下载路径
+```bash
+npm config set prefix "D:\develop\npm"
+```
+
+切换为淘宝镜像:
+```bash
+npm config set registry https://registry.npmmirror.com
+```
+
+## Vue项目
+
+### 创建
+
+创建一个工程化的 Vue 项目，执行命令: `npm create vue@3.3.4`
+
+> [!tip]
+> 第一次执行上述命令，将会自动安装并执行 create-vue。
+> 
+> 后续执行该命令会创建 Vue 工程化项目。
+> 
+> 若没有指定 `@3.3.4` 则默认安装最新版。
+
+按照提示执行即可。
+
+![vue_Vue工程化_Vue项目-创建1](img/vue_Vue工程化_Vue项目1.png)
+
+### 项目结构
+
+```text
+vue-project/
+├── .vscode/                 # VS Code 配置目录
+├── node_modules/            # 下载的第三方包存放目录(自动生成)
+├── public/                  # 公共静态资源目录，存放不参与打包的文件(如 favicon.ico)
+├── src/                     # 源代码存放目录（写代码的文件夹）
+│   ├── assets/              # 静态资源目录，存放图片、字体...
+│   ├── components/          # 组件目录，存放通用组件
+│   ├── App.vue              # 根组件
+│   └── main.js              # 入口文件 (创建 Vue 实例并挂载到 index.html)
+├── .gitignore               # Git 忽略配置文件
+├── index.html               # 页面入口 HTML
+├── package-lock.json        # 依赖版本锁定文件(记录精确的包版本，保证团队一致)
+├── package.json             # 项目配置文件，包括项目名、版本号、依赖包、版本等。
+├── README.md                # 项目说明文件
+└── vite.config.js           # Vue项目的配置信息，如：端口号、代理等
+```
+
+### 启动
+
+执行命令: `npm run dev`
+
+访问项目: 打开浏览器，访问对应的路径。
+
+## 开发访问流程
+
+![vue_Vue工程化_开发流程1](img/vue_Vue工程化_开发流程1.png)
+
+> [!tip] 单文件组件 SFC
+> `*.vue` 是 Vue 项目中的组件文件，在 Vue 项目中也称为**单文件组件**(SFC，Single-File Components)。
+> 
+> Vue 的单文件组件会将一个组件的逻辑(JS)，模版(HTML)和样式(CSS)封装在同一个文件里(`*.vue`)
+
+```vue
+<!-- 定义JS，控制模版部分的数据和行为 -->
+<script setup>
+import HelloWorld from './components/HelloWorld.vue'
+import TheWelcome from './components/TheWelcome.vue'
+</script>
+
+<!-- 模板部分，控制的是页面的结构(HTML) -->
+<template>
+  <header>
+    <img alt="Vue logo" class="logo" src="./assets/logo.svg" width="125" height="125" />
+
+    <div class="wrapper">
+      <HelloWorld msg="You did it!" />
+    </div>
+  </header>
+
+  <main>
+    <TheWelcome />
+  </main>
+</template>
+
+<!-- 当前组件的CSS样式 -->
+<style scoped>
+header {
+  line-height: 1.5;
+}
+
+.logo {
+  display: block;
+  margin: 0 auto 2rem;
+}
+
+@media (min-width: 1024px) {
+  header {
+    display: flex;
+    place-items: center;
+    padding-right: calc(var(--section-gap) / 2);
+  }
+
+  .logo {
+    margin: 0 2rem 0 0;
+  }
+
+  header .wrapper {
+    display: flex;
+    place-items: flex-start;  
+    flex-wrap: wrap;
+  }
+}
+</style>
+
+```
+
+## API 风格
+
+Vue 的组件有两个不同的风格: **选项式API** 和 **组合式API**
+
+### 选项式 API
+
+可以用包含多个选项的对象来描述组件的逻辑，如: `data`，`methods`，`mounted` 等。
+
+选项定义的属性都会暴露在函数内部的 `this` 上，它会指向当前的组件实例。
+
+```vue
+<script>
+export default {
+	data(){ // 声明响应式对象
+		return {
+			count: 0
+		}
+	},
+	methods: { // 声明方法，可以通过组件实例访问
+		increment: function(){
+			this.count++;
+		}
+	},
+	mounted(){ // 声明钩子函数
+		console.log('Vue mounted ...');
+	}
+}
+</script>
+<template>
+	<button @click="increment">count:{{ count }}</button>
+</template>
+```
+
+### 组合式 API
+
+是 Vue3 提供的一种基于函数的组件编写方式，通过使用函数来组织和复用组件的逻辑。
+
+它提供了一种更灵活、更可组合的方式来编写组件。
+
+```vue
+<script setup>
+import { ref, onMounted } from 'vue';
+const count = ref(0); // 声明响应式变量
+function increment(){ // 声明函数
+	count.value ++;
+}
+onMounted(()=>{ // 声明钩子函数
+	console.log('Vue Mounted ...');
+})
+</script>
+<template>
+	<button @click="increment">count:{{ count }}</button>
+</template>
+```
+
+`setup`: 是一个标识，告诉 Vue 需要进行一些处理，让我们更简洁的使用组合式API。
+
+`ref()`: 接收一个内部值，返回一个响应式的 ref 对象，此对象只有一个指向内部值的属性 value。
+
+`onMounted()`: 在组合式 API 中的钩子方法，注册一个回调函数，在组件挂在完成后执行。
+
+> [!warning] 注意
+> 在 Vue 中的组合式 API 使用时，是没有 `this` 对象的，`this` 对象是 `undifined`。
+
+## 案例
+
+在 Vue 项目中基于组合式 API 完成用户列表数据渲染。
+
+要求在页面加载完成之后，发送异步请求，加载数据，渲染表格。
+
+项目中用到 axios，就要安装 axios 的依赖: `npm install axios`
+
+```vue
+<script setup>
+// 引入
+import { ref, onMounted } from "vue";
+import axios from "axios";
+
+// 声明响应式数据
+const name = ref("");
+const gender = ref("");
+const job = ref("");
+ 
+const userList = ref([]);
+
+// 声明函数 - 箭头函数 - await & async
+const search = async () => {
+  // 基于 axios 发送异步请求，请求服务器端加载数据
+  const result = await axios.get(`https://web-server.itheima.net/emps/list?name=${name.value}&gender=${gender.value}&job=${job.value}`);
+  userList.value = result.data.data;
+}
+
+// 钩子函数
+onMounted(() => {
+  search();
+})
+
+</script>
+
+<template>
+  <div id="center">
+    姓名: <input type="text" name="name" v-model="name">
+
+    性别:
+    <select name="gender" v-model="gender">
+      <option value="1">男</option>
+      <option value="2">女</option>
+    </select>
+
+    职位:
+    <select name="job" v-model="job">
+      <option value="1">班主任</option>
+      <option value="2">讲师</option>
+      <option value="3">其他</option>
+    </select>
+
+    <input class="btn" type="button" value="查询" @click="search">
+  </div>
+  
+  <table>
+    <tr>
+      <th>序号</th>
+      <th>姓名</th>
+      <th>头像</th>
+      <th>性别</th>
+      <th>职位</th>
+      <th>入职时间</th>
+      <th>更新时间</th>
+    </tr>
+
+    <!-- v-for 用于列表循环渲染元素 -->
+    <tr v-for="(user, index) in userList" :key="user.id">
+      <td>{{index + 1}}</td>
+      <td>{{user.name}}</td>
+      <td> <img :src="user.image"> </td>
+      <td>
+        <span v-if="user.gender == 1">男</span>
+        <span v-else-if="user.gender == 2">女</span>
+        <span v-else>其他</span>
+      </td>
+      <td>
+        <span v-if="user.job == 1">班主任</span>
+        <span v-else-if="user.job == 2">讲师</span>
+        <span v-else-if="user.job == 3">学工主管</span>
+        <span v-else-if="user.job == 4">教研主管</span>
+        <span v-else-if="user.job == 5">咨询师</span>
+        <span v-else>其他</span>
+      </td>
+      <td>{{user.entrydate}}</td>
+      <td>{{user.updatetime}}</td>
+    </tr>
+  </table>
+</template>
+
+<style scoped>
+  table,th,td {
+    border: 1px solid #000;
+    border-collapse: collapse;
+    line-height: 50px;
+    text-align: center;
+  }
+
+  #center,table {
+    width: 60%;
+    margin: auto;
+  }
+
+  #center {
+    margin-bottom: 20px;
+  }
+
+  img {
+    width: 50px;
+  }
+
+  input,select {
+    width: 17%;
+    padding: 10px;
+    margin-right: 30px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+
+  .btn {
+    background-color: #ccc;
+  }
+</style>
+```
