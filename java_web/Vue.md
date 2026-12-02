@@ -345,3 +345,65 @@ onMounted(() => {
   }
 </style>
 ```
+
+# Element Plus
+
+## 快速入门
+
+element官网: https://element-plus.org/zh-CN/
+
+准备工作:
+1. 创建 vue 项目
+2. 参照官方文档，安装 Element Plus 组件库(在当前工程的目录下): 
+   `npm install element-plus@2.4.4 --save`
+   - `@2.4.4`: 指定下载版本，未指定则默认下载最新版。
+   - `--save`: 表示将 element-plus 自动加入 `package.json` 文件中。
+3. `main.js` 中引入 Element Plus 组件库(参照官方文档）
+   ```js
+	import { createApp } from 'vue'
+
+	// 引入 element-plus
+	import ElementPlus from 'element-plus'
+	import 'element-plus/dist/index.css'
+
+	import App from './App.vue' 
+
+	createApp(App).use(ElementPlus).mount('#app')
+   ```
+
+制作组件: 访问 Element官方文档，复制组件代码，调整。
+
+## 常见组件
+
+链接: https://element-plus.org/zh-CN/component/overview
+
+### 表格组件
+
+https://element-plus.org/zh-CN/component/table
+
+### 分页条组件
+
+https://element-plus.org/zh-CN/component/pagination
+
+### 对话框组件
+
+https://element-plus.org/zh-CN/component/dialog
+
+### 表单组件
+
+https://element-plus.org/zh-CN/component/form
+
+## 将组件文字改为中文
+
+https://element-plus.org/zh-CN/guide/i18n
+
+Element Plus 模式使用英文，通过 `main.js` 配置实现中文。
+
+```js
+import ElementPlus from 'element-plus'
+import zhCn from 'element-plus/es/locale/lang/zh-cn'
+
+app.use(ElementPlus, {
+  locale: zhCn,
+})
+```
