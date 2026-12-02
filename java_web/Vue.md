@@ -407,3 +407,77 @@ app.use(ElementPlus, {
   locale: zhCn,
 })
 ```
+
+# 项目打包部署
+
+## 打包
+
+在项目文件夹下执行 `npm run build` 命令进行打包。
+
+在项目的根目录下产生的 `dist` 文件夹，即为打包好的文件。
+
+## 部署(Nginx)
+
+Nginx 是一款轻量级的 Web 服务器/反向代理服务器及电子邮件(IMAP/POP3)代理服务器。
+
+其特点是占有内存少，并发能力强，在各大互联网公司都有广泛的使用。
+
+官网: https://nginx.org/
+
+```
+Nginx/
+├── conf/               # 配置文件目录
+├── contrib/            
+├── docs/               
+├── html/               # 静态资源文件存放目录(html、CSS、JS)
+├── logs/               # 日志文件存放目录
+├── temp/               # 临时文件存放目录
+└── nginx.exe           # 可执行文件
+```
+
+将前面打包得到的 `dist` *文件夹下*的内容粘贴入 `heml`。(不包含 `dist` 文件夹自身)
+
+### 配置反向代理
+
+```nginx.conf
+worker_processes  1;
+
+events {
+    worker_connections  1024;
+}
+
+http {
+    include       mime.types;
+    default_type  application/octet-stream;
+    sendfile        on;
+
+    server {
+        listen       80;
+        server_name  localhost;
+
+        location / {
+            root   html;
+            index  index.html index.htm;
+        }
+
+		# 通过该段将 /api 的路由转向 8080 端口
+        location ^~ /api {
+            rewrite ^/api/(.*)$ /$1 break;
+            proxy_pass http://localhost:8080;
+        }
+
+        error_page   500 502 503 504  /50x.html;
+        location = /50x.html {
+            root   html;
+        }
+    }
+}
+```
+
+修改配置文件后，终端进入 nginx 的根目录，重新加载配置文件。
+
+启动 Nginx 服务器: `nginx.exe`
+
+停止 Nginx 服务器: `nginx.exe -s stop`
+
+重新加载配置文件: `nginx.exe -s reload`
