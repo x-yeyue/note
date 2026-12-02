@@ -75,10 +75,33 @@ vue-project/
 
 ![vue_Vue工程化_开发流程1](img/vue_Vue工程化_开发流程1.png)
 
+### SFC的标准骨架
+
 > [!tip] 单文件组件 SFC
 > `*.vue` 是 Vue 项目中的组件文件，在 Vue 项目中也称为**单文件组件**(SFC，Single-File Components)。
 > 
 > Vue 的单文件组件会将一个组件的逻辑(JS)，模版(HTML)和样式(CSS)封装在同一个文件里(`*.vue`)
+
+```vue
+<!-- 逻辑层: 定义JS，控制模版部分的数据和行为 -->
+<script setup> // setup: 设置 API 风格为 组合式
+
+</script>
+
+
+<!-- 结构层: 模板部分，控制的是页面的结构(HTML) -->
+<template>
+
+</template>
+
+
+<!--样式层: 当前组件的CSS样式 -->
+<style scoped> //scoped: 设置该样式仅在当前组件生效
+
+</style>
+```
+
+样例:
 
 ```vue
 <!-- 定义JS，控制模版部分的数据和行为 -->
