@@ -1,3 +1,190 @@
+# Vue 基础
+
+Vue 是一款用于 *构建用户界面* 的 *渐进式* 的 JavaScript 框架。
+
+框架: 一套完整的项目解决方案，用于快速构建项目。
+
+优点: 大大提升前端项目的开发效率。
+
+缺点:需要理解记忆框架的使用规则。
+
+## 快速入门
+
+基于数据渲染出用户看到的页面数据驱动视图。
+
+需求: 给出 `message = 'Hello Vue'`，将该数据展现在页面中。
+
+准备:
+- 引入 Vue 模块
+- 创建 Vue 程序的应用实例
+- 准备元素 `div`，被 Vue 控制
+
+```html
+<div id="app">
+	
+</div>
+<script type="module">
+	import { createApp } from 'https://unpkg.com/vue@3/dist/vue.esm-browser.js';
+	createApp({
+	
+	
+	
+	}).mount("#app")
+</script>
+```
+
+数据驱动视图
+- 准备数据
+- 通过差值表达式渲染页面
+
+```html
+<div id="app">
+	<h1>{{message}}</h1>
+</div>
+<script type="module">
+	import { createApp } from 'https://unpkg.com/vue@3/dist/vue.esm-browser.js';
+	createApp({
+		data() {
+			return {
+				message: "Hello Vue"
+			}
+		}
+	}).mount("#app")
+</script>
+```
+
+## 常用指令
+
+指令: HTML 标签上带有 `v-` 前缀的特殊属性，不同的指令具有不同的含义，可以实现不同的功能。
+
+```html
+<p v-xxx="..."> ... </p>
+```
+
+|           指令            |                作用                 |
+| :---------------------: | :-------------------------------: |
+|         `v-for`         |        列表渲染，遍历容器的元素或者对象的属性        |
+|        `v-bind`         | 为 HTML 标签绑定属性值，如设置 `heml`，css 样式等 |
+| `v-if/v-else-if/v-else` |  条件性的渲染某元素，绑定为 `true` 时渲染，否则不渲染   |
+|        `v-show`         | 根据条件展示某元素，区别在于切换的是 `display` 属性的值 |
+|        `v-model`        |          在表单元素上创建双向数据绑定           |
+|         `v-on`          |           为 HTML 标签绑定事件           |
+
+### v-for
+
+列表渲染、遍历容器的元素或者对象的属性。
+
+语法: `<tr v-for="(item, index) in items" :key="item.id">{{item}}</tr>`
+- `items` 为遍历的数组
+- `item` 为遍历出来的元素
+- `index` 为索引/下标，从 0 开始；可以省略，省略 `index` 语法 `v-for="item in items"`
+- `key` 给元素添加的唯一标识，便于 vue 进行列表项的正确排序复用，提升渲染性能。
+  推荐使用 `id` 作为 `key`(唯一)，不推荐使用 `index` 作为 `key`(会变化，不对应)
+
+> [!warning] 注意
+> 遍历的数组，必须在 `data` 中定义；要想让哪个标签循环展示多次，就在哪个标签上使用 `v-for` 指令。
+
+### v-bind
+
+动态为 HTML 标签绑定属性值，如设置 `href` `src` `style` 等。
+
+语法: `v-bind:属性名="属性值"`
+
+```html
+<img v-bind:src="item.image" width="30px">
+```
+
+简化: `:属性名="属性值"`
+
+```html
+<img :src="item.image" width="30px">
+```
+
+> [!warning] 注意
+> 动态的为标签的属性绑定值，不能使用差值表达式，得使用 `v-bind` 指令。且绑定的数据，必须在 `data` 中定义。
+
+### v-if & v-show
+
+这两类指定，都是用来控制元素的显示与隐藏。
+
+`v-if`
+- 语法: `v-if="表达式"` 表达式值为 `true` 显示，`false` 隐藏
+- 原理: 基于条件判断，来控制创建或移除元素节点(条件渲染)
+- 场景: 要么显示，要么不显示，不频繁显示的场景
+- 其它: 可以配合 `v-else-if` `v-else` 进行链式调用条件判断 
+
+```html
+<span v-if="gender == 1">男生</span>
+<span v-else-if="gender == 2">女生</span>
+<span v-else>未知</span>
+```
+
+`v-show`
+- 语法: `v-show="表达式"` 表达式值为 `ture` 显示，`false` 隐藏
+- 原理: 基于 CSS 样式 `display` 来控制显示与隐藏
+- 场景: 频繁切换显示隐藏的场景
+
+> [!warning] 注意
+> `v-else-if` 必须出现在 `v-if` 之后，可以出现多个；`v-else` 必须出现在 `v-if` `v-else-if` 之后。
+
+### v-model
+
+在表单元素上使用，**双向数据绑定**，方便 *获取* 或 *设置* 表单项数据。
+
+语法: `v-model="变量名"`
+
+```html
+<input type="text" id="name" v-model="searchForm.name">
+```
+
+```vue
+createApp({
+	data() {
+		return {
+			// 定义数据模型，采集员工搜索表单数据
+			searchForm: {
+				name: '',
+				gender: '',
+				job: ''
+			}
+		}
+	}
+}).mount('#container')
+```
+
+> [!warning] 注意
+> `v-model` 中绑定的变量，必须在 `data` 中定义。
+
+### v-on
+
+为 html 标签绑定事件(添加事件监听)
+
+语法: `v-on:事件名="方法名"`
+
+简写: `@事件名="..."`
+
+```html
+<div id="app">
+	<button type="button" v-on:click="handle">点我</button>
+	<button type="button" @click="handle">再点我</button>
+</div>
+```
+
+```vue
+const app = createAPP({
+	data() {
+		// ...
+	},
+	methods: {
+		handle() {
+			console.log("试试就试试")
+		}
+	},
+}).mount("#app")
+```
+
+> [!warning] 注意
+> `methods` 函数中的 `this` 指向 Vue 实例，可以通过 `this` 获取到 `data` 中定义的数据。
 # Vue 工程化
 
 > [!tip] 工程化
