@@ -185,6 +185,41 @@ const app = createAPP({
 
 > [!warning] 注意
 > `methods` 函数中的 `this` 指向 Vue 实例，可以通过 `this` 获取到 `data` 中定义的数据。
+
+# Vue 生命周期
+
+生命周期的八个阶段: 每触发一个生命周期事件，会执行一个生命周期方法(钩子)。
+
+|       状态        | 阶段周期  |
+| :-------------: | :---: |
+| `beforeCreate`  |  创建前  |
+|    `created`    |  创建后  |
+|  `beforeMount`  |  载入前  |
+|    `mounted`    | 挂在完成  |
+| `beforeUpdate`  | 数据更新前 |
+|    `updated`    | 数据更新后 |
+| `beforeUnmount` | 组件销毁前 |
+|   `unmounted`   | 组件销毁后 |
+
+样例:
+
+```html
+<script type="module">
+	import { createApp } from 'https://.../vue.esm-browser.js'
+	const app = createApp({
+		data() {
+			return {
+				message: "Hello Vue"
+			}
+		},
+		// 生命周期-钩子函数 mounted
+		mounted() {
+			console.log('Vue挂载完毕，发送请求获取数据...');
+		}
+	}).mount('#app');
+</script>
+```
+
 # Vue 工程化
 
 > [!tip] 工程化
