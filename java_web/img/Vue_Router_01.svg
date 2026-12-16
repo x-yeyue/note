@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 500" width="1400" height="500">
+  <defs>
+    <!-- 投影滤镜 -->
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000000" flood-opacity="0.15"/>
+    </filter>
+    
+    <!-- 虚线箭头定义 -->
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#666666"/>
+    </marker>
+
+    <!-- 全局字体样式 -->
+    <style>
+      .title-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 26px; font-weight: bold; fill: #FFFFFF; text-anchor: middle; }
+      .code-text { font-family: "Consolas", "Monaco", "Courier New", monospace; font-size: 22px; fill: #FFFFFF; }
+      .label-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 24px; fill: #333333; text-anchor: middle; }
+      .router-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 24px; font-weight: bold; fill: #FFFFFF; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+
+  <!-- ================= 1. 左侧 Router 实例模块 ================= -->
+  <g>
+    <!-- 绿色主背景 (带左侧上下圆角) -->
+    <rect x="20" y="150" width="480" height="180" rx="15" fill="#42b983"/>
+    <!-- 深蓝色左侧覆盖层 (无右侧圆角) -->
+    <path d="M 35 150 L 110 150 L 110 330 L 35 330 Q 20 330 20 315 L 20 165 Q 20 150 35 150 Z" fill="#2c3e50"/>
+    
+    <!-- 左侧文字 -->
+    <text x="65" y="225" class="router-text">Router</text>
+    <text x="65" y="255" class="router-text">实例</text>
+    
+    <!-- 右侧代码文字 -->
+    <g class="code-text">
+      <text x="140" y="195" font-weight="bold">routes:</text>
+      
+      <!-- 路由列表，使用 tspan 确保等号对齐 -->
+      <text x="140" y="245"><tspan>/stu:</tspan><tspan x="220">/views/stu/index.vue</tspan></text>
+      <text x="140" y="280"><tspan>/emp:</tspan><tspan x="220">/views/emp/index.vue</tspan></text>
+      <text x="140" y="315"><tspan>/dept:</tspan><tspan x="220">/views/dept/index.vue</tspan></text>
+    </g>
+  </g>
+
+  <!-- ================= 2. 右上方 路由链接组件 ================= -->
+  <g>
+    <!-- 深蓝色主体 (带阴影) -->
+    <rect x="830" y="30" width="540" height="110" rx="10" fill="#2c3e50" filter="url(#shadow)"/>
+    <!-- 绿色下半部覆盖层 -->
+    <path d="M 830 80 L 1370 80 L 1370 130 Q 1370 140 1360 140 L 840 140 Q 830 140 830 130 Z" fill="#42b983"/>
+    
+    <!-- 文字 -->
+    <text x="1100" y="68" class="title-text">路由链接组件 &lt;router-link&gt;</text>
+    <text x="850" y="120" class="code-text">&lt;router-link to='/emp'&gt;员工管理&lt;/router-link&gt;</text>
+  </g>
+
+  <!-- ================= 3. 右下方 路由展示组件 ================= -->
+  <g>
+    <!-- 深蓝色主体 (带阴影) -->
+    <rect x="830" y="360" width="540" height="110" rx="10" fill="#2c3e50" filter="url(#shadow)"/>
+    <!-- 绿色下半部覆盖层 -->
+    <path d="M 830 410 L 1370 410 L 1370 460 Q 1370 470 1360 470 L 840 470 Q 830 470 830 460 Z" fill="#42b983"/>
+    
+    <!-- 文字 -->
+    <text x="1100" y="398" class="title-text">路由展示组件 &lt;router-view&gt;</text>
+    <text x="860" y="450" class="code-text">&lt;router-view&gt;&lt;/router-view&gt;</text>
+  </g>
+
+  <!-- ================= 4. 连线与文字标注 ================= -->
+  <!-- 路由请求线 (从右上指向左侧Router实例) -->
+  <path d="M 815 80 C 650 80, 500 120, 315 160" fill="none" stroke="#666666" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#arrow)"/>
+  <text x="560" y="85" class="label-text">路由请求</text>
+
+  <!-- 更新线 (从左侧Router实例指向右下router-view) -->
+  <path d="M 315 325 C 500 380, 600 415, 815 415" fill="none" stroke="#666666" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#arrow)"/>
+  <text x="560" y="435" class="label-text">更新</text>
+
+</svg>

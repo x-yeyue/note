@@ -630,6 +630,167 @@ app.use(ElementPlus, {
 })
 ```
 
+# Vue Router
+
+Vue 的官方路由。为 Vue 提供富有表现力、可配置的、方便的路由。
+
+Vue 中的路由: *路径* 与 *组件* 的对应关系。
+
+- Router 实例: 路由实例，基于 `createRouter` 函数创建，维护了应用的路由信息。
+- `<router-link>`: 路由链接组件，浏览器会解析成 `<a>`。
+- `<router-view>`: 动态视图组件，用来渲染展示与路由路径对应的组件。
+
+![Vue_Router_01](img/Vue_Router_01.svg)
+
+```vue
+<script setup>
+
+</script>
+
+<template>
+  <div class="common-layout">
+    <el-container>
+      <!-- Header 区域 -->
+      <el-header class="header">
+        <span class="title">Tlias智能学习辅助系统</span>
+        <span class="right_tool">
+          <a href="">
+            <el-icon><EditPen /></el-icon> 修改密码 &nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;
+          </a>
+          <a href="">
+            <el-icon><SwitchButton /></el-icon> 退出登录
+          </a>
+        </span>
+      </el-header>
+      
+      <el-container>
+        <!-- 左侧菜单栏 -->
+        <el-menu router> <!-- 开启menu菜单的路由功能 路径为 index属性的值 -->
+          <!-- 首页菜单 -->
+          <el-menu-item index="/index">
+            <el-icon><Promotion /></el-icon> 首页
+          </el-menu-item>
+          
+          ...
+          
+        </el-menu>
+        
+        <el-main>
+          <router-view></router-view>  <!-- 设置动态视图 -->
+        </el-main>
+      </el-container>
+      
+    </el-container>
+  </div>
+</template>
+
+<style scoped>
+...
+</style>
+
+```
+
+`/src/router/index.js` 设置 Router 路由:
+
+```js
+import { createRouter, createWebHistory } from 'vue-router'
+
+import IndexView from '@/views/index/index.vue'
+import ClazzView from '@/views/clazz/index.vue'
+import DeptView from '@/views/dept/index.vue'
+import EmpView from '@/views/emp/index.vue'
+import LogView from '@/views/log/index.vue'
+import StuView from '@/views/stu/index.vue'
+import EmpReportView from '@/views/report/emp/index.vue'
+import StuReportView from '@/views/report/stu/index.vue'
+import LayoutView from '@/views/layout/index.vue'
+import LoginView from '@/views/login/index.vue'
+
+
+const router = createRouter({
+  history: createWebHistory(import.meta.env.BASE_URL),
+  routes: [
+    {path: '/index', name: 'index', component: IndexView},
+    {path: '/clazz', name: 'clazz', component: ClazzView},
+    {path: '/dept', name: 'dept', component: DeptView},
+    {path: '/emp', name: 'emp', component: EmpView},
+    {path: '/log', name: 'log', component: LogView},
+    {path: '/stu', name: 'stu', component: StuView},
+    {path: '/report/emp', name: 'empReport', component: EmpReportView},
+    {path: '/report/stu', name: 'stuReport', component: StuReportView},
+    {path: '/login', name: 'login', component: LoginView},
+
+  ]
+})
+
+export default router
+```
+
+## 嵌套路由
+
+将 `App.vue` 修改为如下:
+
+```vue
+<script setup>
+
+</script>
+
+<template>
+  <router-view></router-view>  <!-- 将整个页面交给 Vue Router 来控制 -->
+</template>
+
+<style scoped>
+
+</style>
+
+```
+
+`/src/router/index.vue` 配置如下:
+
+```js
+import { createRouter, createWebHistory } from 'vue-router'
+
+import IndexView from '@/views/index/index.vue'
+import ClazzView from '@/views/clazz/index.vue'
+import DeptView from '@/views/dept/index.vue'
+import EmpView from '@/views/emp/index.vue'
+import LogView from '@/views/log/index.vue'
+import StuView from '@/views/stu/index.vue'
+import EmpReportView from '@/views/report/emp/index.vue'
+import StuReportView from '@/views/report/stu/index.vue'
+import LayoutView from '@/views/layout/index.vue'
+import LoginView from '@/views/login/index.vue'
+
+
+const router = createRouter({
+  history: createWebHistory(import.meta.env.BASE_URL),
+  routes: [ // 进行嵌套路由配置，设置 App.vue 中的 <router-view> 展示的内容
+    {
+      path: '/', // 匹配所有 '/' 开头的路径
+      name: '',
+      component: LayoutView, // 展示 LayoutView 组件
+      redirect: '/index', // 如果路径为 '/' 没有后缀则重定向至 '/index'
+      children: [ // 设置 LayoutView 组件中 <router-view> 展示的内容
+        {path: 'index', name: 'index', component: IndexView}, // 匹配对应路径，即展示组件
+        {path: 'clazz', name: 'clazz', component: ClazzView},
+        {path: 'dept', name: 'dept', component: DeptView},
+        {path: 'emp', name: 'emp', component: EmpView},
+        {path: 'log', name: 'log', component: LogView},
+        {path: 'stu', name: 'stu', component: StuView},
+        {path: 'report/emp', name: 'empReport', component: EmpReportView},
+        {path: 'report/stu', name: 'stuReport', component: StuReportView},
+      ]
+    },
+    // 匹配 '/login' 路径，设置 LayoutView 组件中 <router-view> 展示的内容为 LoginView 组件
+    {path: '/login', name: 'login', component: LoginView}, 
+
+  ]
+})
+
+export default router
+```
+```
+
 # 项目打包部署
 
 ## 打包
